@@ -1,0 +1,19 @@
+[Unit]
+Description=SpectralSDR DSP Backend Daemon
+Documentation=https://github.com/yourusername/spectralsdr
+After=network.target
+Wants=spectral-ai.service
+
+[Service]
+Type=simple
+User=%i
+ExecStart=/usr/local/bin/spectrald --config /etc/spectralsdr/spectralsdr.conf
+Restart=on-failure
+RestartSec=5s
+# Allow access to USB SDR hardware
+SupplementaryGroups=plugdev
+# Resource limits
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

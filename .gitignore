@@ -1,0 +1,41 @@
+# C++ build artifacts
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.dylib
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Svelte
+node_modules/
+.svelte-kit/
+dist/
+.vite/
+*.local
+
+# Config with secrets
+spectralsdr.conf
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+# SpectralSDR Configuration
+# Copy to spectralsdr.conf and edit as needed
+
+# SoapySDR device string
+device = driver=rtlsdr
+
+# Sample rate in Hz (stable max for RTL-SDR v5 is 2.4 MS/s)
+sample_rate = 2400000
+
+# Center frequency in Hz (default: 100.0 MHz FM broadcast)
+center_frequency = 100000000
+
+# Host address to bind to
+# Use 0.0.0.0 to serve on all interfaces (enables remote clients)
+# Use 127.0.0.1 to restrict to local machine only
+host = 0.0.0.0
+
+# WebSocket port
+websocket_port = 7373
+
+# URL of the spectral-ai sidecar
+ai_sidecar_url = http://localhost:8080
+
+# LLM backend: "ollama" or "claude"
+llm_backend = ollama
+
+# Ollama settings (used when llm_backend = ollama)
+ollama_url = http://localhost:11434
+
+# Claude API settings (used when llm_backend = claude)
+claude_api_key =
+
+# Path to the compiled Svelte frontend (frontend/dist/).
+# If unset, spectrald auto-detects based on the binary location.
+# Set explicitly for production installs.
+# frontend_path = /opt/spectralsdr/frontend/dist

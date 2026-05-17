@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+torch
+numpy
+requests
+httpx
+scikit-learn
+scipy
+h5py
+tqdm
+pydantic>=2.0

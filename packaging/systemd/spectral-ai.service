@@ -1,0 +1,16 @@
+[Unit]
+Description=SpectralSDR AI Sidecar Service
+Documentation=https://github.com/yourusername/spectralsdr
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/spectralsdr/spectral-ai
+ExecStart=/usr/bin/python3 -m uvicorn main:app --host 127.0.0.1 --port 8080
+Restart=on-failure
+RestartSec=10s
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
