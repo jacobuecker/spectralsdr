@@ -10,9 +10,7 @@
 // Forward declaration — HintRequester is wired in after construction.
 class HintRequester;
 
-struct lws;
-struct lws_context;
-enum lws_callback_reasons;
+#include <libwebsockets.h>
 
 // Runs the libwebsockets service loop on a dedicated thread.
 // Streams binary FFT frames to all connected clients and handles JSON
@@ -34,6 +32,10 @@ public:
     // Called from the AISidecarClient / HintRequester background threads.
     void broadcastText(const std::string& json);
 
+    // libwebsockets callback — static so it can be used as a C function pointer.
+    static int lws_callback(struct lws* wsi, enum lws_callback_reasons reason,
+                            void* user, void* in, size_t len);
+
 private:
     void run();
     void handle_text_message(const std::string& json);
@@ -41,11 +43,6 @@ private:
     void send_fft_to(struct lws* wsi);
     void broadcast_status_to_all();
     std::string build_status_json() const;
-
-    // libwebsockets callback — static so it can be used as a C function pointer.
-    // Accesses the WebSocketServer instance via the file-scope g_server pointer.
-    static int lws_callback(struct lws* wsi, enum lws_callback_reasons reason,
-                            void* user, void* in, size_t len);
 
     Config config_;
     RingBuffer<std::vector<float>>& fft_buffer_;

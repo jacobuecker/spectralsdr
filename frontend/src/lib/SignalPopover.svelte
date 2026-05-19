@@ -6,6 +6,7 @@
 
     $: entry  = $selectedSignal;
     $: sig    = entry?.signal ?? null;
+    $: color  = sig ? modulationColor(sig.modulation) : '#888';
     $: screenX = entry?.screenX ?? 0;
     $: screenY = entry?.screenY ?? 0;
 
@@ -55,8 +56,6 @@
     style="left:{left}px; top:{top}px;"
     on:click|stopPropagation
 >
-    {@const color = modulationColor(sig.modulation)}
-
     <!-- Header -->
     <div class="pop-header">
         <span class="mod-dot" style="background:{color}; box-shadow: 0 0 6px {color}"></span>

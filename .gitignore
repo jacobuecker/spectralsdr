@@ -33,6 +33,9 @@ dist/
 .vite/
 *.local
 
+# Model weights (generated/downloaded)
+spectral-ai/models/*.pth
+
 # Config with secrets
 spectralsdr.conf
 

@@ -32,15 +32,15 @@ cat << 'EOF'
 EOF
 echo -e "${NC}"
 
-# Check udev rule
-if [ ! -f /etc/udev/rules.d/20-rtlsdr.rules ]; then
-    echo -e "${YELLOW}[WARN] RTL-SDR udev rule not found. You may need to run spectrald as root.${NC}"
-    echo -e "${YELLOW}       See README.md for udev setup instructions.${NC}"
-fi
-
-# Check hardware
-if command -v lsusb &>/dev/null && ! lsusb 2>/dev/null | grep -q "0bda:2838"; then
-    echo -e "${YELLOW}[WARN] Nooelec RTL-SDR not detected on USB. Check the connection.${NC}"
+# Platform-specific hardware checks
+if [[ "$(uname)" == "Linux" ]]; then
+    if [ ! -f /etc/udev/rules.d/20-rtlsdr.rules ]; then
+        echo -e "${YELLOW}[WARN] RTL-SDR udev rule not found. You may need to run spectrald as root.${NC}"
+        echo -e "${YELLOW}       See README.md for udev setup instructions.${NC}"
+    fi
+    if command -v lsusb &>/dev/null && ! lsusb 2>/dev/null | grep -q "0bda:2838"; then
+        echo -e "${YELLOW}[WARN] Nooelec RTL-SDR not detected on USB. Check the connection.${NC}"
+    fi
 fi
 
 AI_PID=""
@@ -55,7 +55,11 @@ if [ "$START_AI" = true ]; then
 
     echo -e "${GREEN}[INFO] Starting spectral-ai on port 8080...${NC}"
     cd "$AI_DIR"
-    uvicorn main:app --host 127.0.0.1 --port 8080 --log-level warning &
+    UVICORN="uvicorn"
+    if [ -f "$AI_DIR/.venv/bin/uvicorn" ]; then
+        UVICORN="$AI_DIR/.venv/bin/uvicorn"
+    fi
+    "$UVICORN" main:app --host 127.0.0.1 --port 8080 --log-level warning &
     AI_PID=$!
     sleep 2
 
