@@ -83,7 +83,7 @@ static std::string resolve_frontend_path(const std::string& configured) {
 #endif
 
     if (!exe_dir.empty()) {
-        auto candidate = (exe_dir / "../frontend/dist").lexically_normal();
+        auto candidate = (exe_dir / "../../frontend/dist").lexically_normal();
         return candidate.string();
     }
     return "../frontend/dist";
